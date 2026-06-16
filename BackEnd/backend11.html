@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/backend.css">
+    <title>Order List</title>
+</head>
+<body data-admin-page="orders">
+
+    <div class="BEheader">
+        <div class="logo">
+            <a href="backEnd7.html">Grocery</a>
+        </div>
+        <a href="../index.html" class="frontEnd">Front End</a>
+    </div>
+    <div class="mainGrid">
+
+        <div class="sideBar">
+            <div class="NavCard">
+                <a href="backEnd7.html">PRODUCTS</a>
+                <a href="backEnd9.html">ACCOUNTS</a>
+                <a href="backend11.html">ORDERS</a>
+            </div>
+        </div>
+        <div class="BEmain">
+            <div class="addDeleteEditbutton" style="width: 80%">
+                <div class="inner-addDeleteEditbutton">
+                    <a href="backend12.html"><img src="../icons/backEnd/plus-square.svg"> Add</a>
+                </div>
+                <div class="inner-addDeleteEditbutton">
+                    <a href="#" data-action="edit-order"><img src="../icons/backEnd/pencil-square.svg"> Edit</a>
+                </div>
+                <div class="inner-addDeleteEditbutton">
+                    <a href="#" data-action="delete-order"><img src="../icons/backEnd/x-square.svg"> Delete</a>
+                </div>
+            </div>
+            <table class="tableOrderList">
+                <tr class="tableHeadings">
+                    <th>Order ID</th>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Order Date</th>
+                    <th>Number of items</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+                <tbody class="tableOrderBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../script/staticStore.js"></script>
+    <script src="../script/admin.js"></script>
+</body>
+</html>

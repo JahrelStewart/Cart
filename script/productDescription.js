@@ -1,78 +1,143 @@
-const smallCarousel = document.querySelector('.smallCarousel');
-const moreDescription = document.querySelector('#moreDescription');
-const goBack = document.querySelector('.smallCarousel .goBack');
+(function () {
+    function escapeHtml(value) {
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
 
-const nameOfItem = document.querySelector('.directory .message');
-const pictureOfItem = document.querySelector('.picture-container .picture');
-const weight = document.querySelector('.descriptionRow:nth-child(1)');
-const price = document.querySelector('.descriptionRow:nth-child(2)');
-const minus = document.querySelector('.descriptionRow:nth-child(3) .plusMinus:nth-child(1)');
-const plus = document.querySelector('.descriptionRow:nth-child(3) .plusMinus:last-child');
-const addCart = document.querySelector('.descriptionRow:nth-child(4)');
+    function renderProduct(store, product, description) {
+        const aisle = store.aisleMeta[product.aisle] || { label: "GROCERY" };
+        return `
+            <div class="middle">
+                <div class="directory">
+                    <div class="message">${escapeHtml(product.name)}</div>
+                    <div class="innerAisle">${escapeHtml(aisle.label)}</div>
+                </div>
+                <div class="product_and_description">
+                    <div class="box picture-container">
+                        <div class="picture" data-image="${escapeHtml(product.image)}" style="background-image: url('${store.assetUrl(product.image)}')"></div>
+                    </div>
+                    <div class="box description">
+                        <div class="align">
+                            <div class="descriptionRow" data-value="${escapeHtml(product.weight)}" data-measure="g"><span>WEIGHT</span> ${escapeHtml(product.weight)}g</div>
+                            <div class="descriptionRow" data-value="${escapeHtml(product.price)}"><span>PRICE</span> $${escapeHtml(product.price)}</div>
+                            <div class="descriptionRow">
+                                <button type="button" class="plusMinus">-</button>
+                                <input class="input-quantity" type="number" min="1" value="1">
+                                <button type="button" class="plusMinus">+</button>
+                            </div>
+                            <button class="descriptionRow" type="button">Add to Cart</button>
+                            <button class="descriptionRow" type="button" id="moreDescription">More Description...</button>
+                        </div>
+                        <div class="smallCarousel">
+                            <div class="goBack" style="background-image: url(${store.assetUrl("icons/right-arrow.svg")})"></div>
+                            <div class="detail">${escapeHtml(description || "An excellent source of nutrition packed with flavour!")}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
 
-const currentURL = new URL(window.location.href).pathname.split("/");
-const parseCurrentURL = currentURL[currentURL.length - 1];
-const linkOfItem = new URL(window.location.href).pathname;
+    function productIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("id");
+    }
 
-updateQuantity();
+    function bindProductControls(store, product) {
+        const smallCarousel = document.querySelector(".smallCarousel");
+        const moreDescription = document.querySelector("#moreDescription");
+        const goBack = document.querySelector(".smallCarousel .goBack");
+        const inputQuantity = document.querySelector(".descriptionRow:nth-child(3) .input-quantity");
+        const weight = document.querySelector(".descriptionRow:nth-child(1)");
+        const price = document.querySelector(".descriptionRow:nth-child(2)");
+        const minus = document.querySelector(".descriptionRow:nth-child(3) .plusMinus:nth-child(1)");
+        const plus = document.querySelector(".descriptionRow:nth-child(3) .plusMinus:last-child");
+        const addCart = document.querySelector(".descriptionRow:nth-child(4)");
 
-inputQuantity.addEventListener('input', () => {
-    updateQuantity();
-});
+        if (!inputQuantity || !weight || !price || !minus || !plus || !addCart) return;
 
-minus.addEventListener('click', () => {
-    inputQuantity.value = Math.max(new Number(inputQuantity.value) - 1, 1);
-    updateQuantity();
-});
+        inputQuantity.value = store.getQuantity(product.id);
 
-plus.addEventListener('click', (event) => {
-    inputQuantity.value = Math.max(new Number(inputQuantity.value) + 1, 1);
-    updateQuantity();
-});
-
-moreDescription.addEventListener('click', () => {
-    smallCarousel.style.marginLeft = "0px";
-});
-
-goBack.addEventListener('click', () => {
-    smallCarousel.style.marginLeft = "800px";
-});
-
-addCart.addEventListener('click', () => {
-    backgroundImagetoString = String(pictureOfItem.style.backgroundImage);
-    const parseBackgroundImage = backgroundImagetoString.substring(8, backgroundImagetoString.length - 2);
-
-    const serverAccessCart = new XMLHttpRequest();
-    serverAccessCart.onreadystatechange = function () {
-        if (serverAccessCart.readyState == 4 && serverAccessCart.status == 200) {
-            callBack(this);
+        function quantityValue() {
+            return Math.max(Number(inputQuantity.value || 1), 1);
         }
-    };
-    serverAccessCart.open("GET", "../../php/updateCart.php?itemName=" + nameOfItem.innerHTML + "&itemImage=" + parseBackgroundImage + "&itemLink=" + linkOfItem + "&itemQuantity=" + inputQuantity.value + "&itemPrice=" + price.getAttribute('data-value'), true);
-    serverAccessCart.send();
-});
 
-function updateQuantity() {
-    price.childNodes[1].nodeValue = " $" + (price.getAttribute('data-value') * Math.max(inputQuantity.value, 1)).toFixed(2);
-    weight.childNodes[1].nodeValue = " " + (weight.getAttribute('data-value') * Math.max(inputQuantity.value, 1)) + weight.getAttribute('data-measure');
+        function updateQuantity() {
+            const quantity = quantityValue();
+            inputQuantity.value = quantity;
+            price.childNodes[1].nodeValue = ` $${(Number(price.dataset.value) * quantity).toFixed(2)}`;
+            weight.childNodes[1].nodeValue = ` ${Number(weight.dataset.value) * quantity}${weight.dataset.measure}`;
+            store.setQuantity(product.id, quantity);
+        }
 
-    const serverAccess = new XMLHttpRequest();
-    serverAccess.open("GET", "../../php/updateSession.php?inputquantity=" + inputQuantity.value + "&aURL=" + parseCurrentURL, true);
-    serverAccess.send();
-}
+        inputQuantity.addEventListener("input", updateQuantity);
+        minus.addEventListener("click", () => {
+            inputQuantity.value = Math.max(quantityValue() - 1, 1);
+            updateQuantity();
+        });
+        plus.addEventListener("click", () => {
+            inputQuantity.value = Math.max(quantityValue() + 1, 1);
+            updateQuantity();
+        });
 
-//Notify user when an item has been added
-function callBack(xhttp) {
+        moreDescription.addEventListener("click", () => {
+            smallCarousel.style.marginLeft = "0px";
+        });
 
-    // change button content
-    addCart.innerHTML = "Item Added";
-    addCart.disabled = true;
+        goBack.addEventListener("click", () => {
+            smallCarousel.style.marginLeft = "800px";
+        });
 
-    setTimeout(function () {
-        // change back to original        
-        addCart.disabled = false;
-        addCart.innerHTML = "Add to Cart";
+        addCart.addEventListener("click", () => {
+            store.addCartItem({
+                key: product.id,
+                name: product.name,
+                image: product.image,
+                link: store.productUrl(product),
+                quantity: quantityValue(),
+                price: product.price,
+            });
 
-    }, 1000);
+            addCart.innerHTML = "Item Added";
+            addCart.disabled = true;
 
-}
+            setTimeout(() => {
+                addCart.disabled = false;
+                addCart.innerHTML = "Add to Cart";
+            }, 1000);
+        });
+
+        updateQuantity();
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        const store = window.GroceryStore;
+        const shell = document.querySelector("[data-product-shell]");
+        if (!store || !shell) return;
+
+        const id = productIdFromUrl();
+        const products = await store.getProducts();
+        const product = products.find((item) => item.id === String(id));
+
+        if (!product) {
+            shell.innerHTML = `
+                <div class="middle">
+                    <div class="directory">
+                        <div class="message">Product not found</div>
+                        <div class="innerAisle">GROCERY</div>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const descriptions = await store.getProductDescriptions();
+        document.title = product.name;
+        shell.innerHTML = renderProduct(store, product, descriptions[product.id]);
+        bindProductControls(store, product);
+    });
+})();

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="stylesheet" href="../css/backend.css">
+    <meta charset="utf-8">
+    <title>Admin</title>
+</head>
+<body data-admin-page="users">
+
+    <div class="BEheader">
+        <div class="logo">
+            <a href="backEnd7.html">Grocery</a>
+        </div>
+        <a href="../index.html" class="frontEnd">Front End</a>
+    </div>
+    <div class="mainGrid">
+
+        <div class="sideBar">
+            <div class="NavCard">
+                <a href="backEnd7.html">PRODUCTS</a>
+                <a href="backEnd9.html">ACCOUNTS</a>
+                <a href="backend11.html">ORDERS</a>
+            </div>
+        </div>
+        <div class="BEmain">
+            <div class="log">
+                <div class="UserList">
+                    <form>
+                        <label for="sortUsers">Sort by:</label>
+                        <select id="sortUsers" style="width:100px;">
+                            <option value="ID">ID</option>
+                            <option value="First Name">First Name</option>
+                            <option value="Last Name">Last Name</option>
+                        </select>
+                    </form>
+                    <br>
+                    <br>
+                    <a href="backEnd10.html"><button class="addUser p9but" type="button">Add User</button></a>
+                    <ul class="list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script/staticStore.js"></script>
+    <script src="../script/admin.js"></script>
+</body>
+</html>

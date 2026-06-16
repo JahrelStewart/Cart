@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="stylesheet" href="../css/backend.css">
+    <meta charset="utf-8">
+    <title>Admin</title>
+</head>
+<body data-admin-page="products">
+
+    <div class="BEheader">
+        <div class="logo">
+            <a href="backEnd7.html">Grocery</a>
+        </div>
+        <a href="../index.html" class="frontEnd">Front End</a>
+    </div>
+    <div class="mainGrid">
+
+        <div class="sideBar">
+            <div class="NavCard">
+                <a href="backEnd7.html">PRODUCTS</a>
+                <a href="backEnd9.html">ACCOUNTS</a>
+                <a href="backend11.html">ORDERS</a>
+            </div>
+        </div>
+        <div class="BEmain">
+            <div class="addDeleteEditbutton" style="width: 80%">
+                <div class="inner-addDeleteEditbutton">
+                    <a href="backEnd8.html"><img src="../icons/backEnd/plus-square.svg"> Add</a>
+                </div>
+                <div class="inner-addDeleteEditbutton">
+                    <a href="#" data-action="edit-product"><img src="../icons/backEnd/pencil-square.svg"> Edit</a>
+                </div>
+                <div class="inner-addDeleteEditbutton">
+                    <a href="#" data-action="delete-product"><img src="../icons/backEnd/x-square.svg"> Delete</a>
+                </div>
+            </div>
+            <table class="tableList">
+                <tr class="tableHeadings">
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Weight</th>
+                    <th>Price</th>
+                    <th></th>
+                </tr>
+                <tbody class="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../script/staticStore.js"></script>
+    <script src="../script/admin.js"></script>
+</body>
+</html>

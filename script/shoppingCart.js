@@ -1,89 +1,130 @@
-var itemList = document.querySelector('.itemList');
-summaryCartUpdate();
-//Place event listener on parent, itemList, and take advantage of event bubbling. 
-//The reason for this is beacuse when we update the list of items by using innerHtml, all their event handler functionalities get deleted
-//Therfore, the new list of items will no longer have event listeners: making deleteion impossible
-//By using event bubbling, this means we can determine which child element has been click(via an if statement) from wherever within the parent div
-itemList.addEventListener('click', updateHandeler);
+(function () {
+    function escapeHtml(value) {
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
 
-function updateHandeler(event) {
-    if (event.target.matches('.delete-image')) {
-        const deleteItemServer = new XMLHttpRequest();
+    function renderItem(store, item) {
+        const quantity = Math.max(Number(item.quantity || 1), 1);
+        const price = Number(item.price || 0);
 
-        deleteItemServer.onreadystatechange = function () {
-            if (deleteItemServer.readyState == 4 && deleteItemServer.status == 200) {
-                // change content within item List by recieving new list of items from server side                
-                itemList.innerHTML = deleteItemServer.responseText;
-                summaryCartUpdate();
-            }
+        return `
+            <div class="item" data-key="${escapeHtml(item.key)}">
+                <div class="column">
+                    <div class="delete-btn">
+                        <div class="delete-image" style="background-image: url(${store.assetUrl("images/other/cross.png")})"></div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div style="background-image:url('${store.assetUrl(item.image)}')"></div>
+                </div>
+                <div class="column">
+                    <a href="${escapeHtml(item.link)}">${escapeHtml(item.name)}</a>
+                </div>
+                <div class="column">
+                    <button type="button" class="plusMinus">-</button>
+                    <input class="input-quantity" type="number" min="1" value="${quantity}">
+                    <button type="button" class="plusMinus">+</button>
+                </div>
+                <div class="column" data-value="${price}">$${(price * quantity).toFixed(2)}</div>
+            </div>
+        `;
+    }
 
+    function updateSummary() {
+        const itemRows = document.querySelectorAll(".itemList .item");
+        const summaryPrice = document.querySelector(".summary .totalPrice .price:nth-child(1)");
+        const summaryNumber = document.querySelector(".summary .totalPrice .price:nth-child(2)");
+
+        let totalPrice = 0;
+        let amountOfItems = 0;
+
+        itemRows.forEach((row) => {
+            const quantity = Math.max(Number(row.querySelector(".input-quantity").value || 1), 1);
+            const unitPrice = Number(row.querySelector(".column:nth-child(5)").dataset.value || 0);
+            totalPrice += unitPrice * quantity;
+            amountOfItems += quantity;
+        });
+
+        const taxedTotal = totalPrice + (0.05 * totalPrice) + (0.0998 * totalPrice);
+        summaryNumber.childNodes[1].nodeValue = ` ${amountOfItems}`;
+        summaryPrice.childNodes[1].nodeValue = ` $${taxedTotal.toFixed(2)}`;
+    }
+
+    function renderCart(store) {
+        const itemList = document.querySelector(".itemList");
+        const cart = store.getCart();
+
+        if (!cart.length) {
+            itemList.innerHTML = '<div class="empty-cart">Your cart is empty.</div>';
+            updateSummary();
+            return;
         }
 
-        // console.log(event.target.parentNode.parentNode.parentNode.querySelector('.column:nth-child(3) a').href);
-
-        //To search for the href of a particular element, we explore through the DOM by accessing parent nodes and so on. This exploration starts from the child element we clicked on!
-        deleteItemURL = new URL(event.target.parentNode.parentNode.parentNode.querySelector('.column:nth-child(3) a').href);
-
-        deleteItemServer.open("GET", "../../php/updateCart.php?itemDeleteKey=" + deleteItemURL.pathname, true);
-        deleteItemServer.send();
-
-
-
-    } else if (event.target.matches('.plusMinus:nth-child(1)')) {
-
-        let decrement = event.target.nextElementSibling;
-        decrement.setAttribute('value', Math.max(1, new Number(decrement.getAttribute('value')) - 1));
-        updateCartQuantity(event, new Number(decrement.getAttribute('value')));
-
-    } else if (event.target.matches('.plusMinus:last-child')) {
-
-        let increment = event.target.previousElementSibling;
-        increment.setAttribute('value', Math.max(1, new Number(increment.getAttribute('value')) + 1));
-        updateCartQuantity(event, new Number(increment.getAttribute('value')));
-    }
-}
-
-function updateCartQuantity(event, quantity) {
-    let name = event.target.parentNode.parentNode.querySelector('.column:nth-child(3) a').innerHTML;
-    let image = String(event.target.parentNode.parentNode.querySelector('.column:nth-child(2) div').style.backgroundImage);
-    let parseImage;
-
-    if (image.substring(0, 7) == "url(\"..") {
-        parseImage = image.substring(7, image.length - 2);
-    } else {
-        parseImage = image.substring(5, image.length - 2);
+        itemList.innerHTML = cart.map((item) => renderItem(store, item)).join("");
+        updateSummary();
     }
 
-    let link = new URL(event.target.parentNode.parentNode.querySelector('.column:nth-child(3) a').href);
-    let price = event.target.parentNode.parentNode.querySelector('.column:nth-child(5)').getAttribute('data-value');
-    let getPrice = event.target.parentNode.parentNode.querySelector('.column:nth-child(5)');
-    let setprice = event.target.parentNode.parentNode.querySelector('.column:nth-child(5)').getAttribute('data-value') * quantity;
-    getPrice.innerHTML = "$" + setprice.toFixed(2);
+    function updateRowQuantity(store, row, quantity) {
+        const normalizedQuantity = Math.max(Number(quantity || 1), 1);
+        const input = row.querySelector(".input-quantity");
+        const priceCell = row.querySelector(".column:nth-child(5)");
+        const unitPrice = Number(priceCell.dataset.value || 0);
 
-    const itemQuantityServer = new XMLHttpRequest();
-
-    itemQuantityServer.open("GET", "../../php/updateCart.php?itemName=" + name + "&itemImage=" + parseImage + "&itemLink=" + link.pathname + "&itemQuantity=" + quantity + "&itemPrice=" + price, true);
-    itemQuantityServer.send();
-
-    summaryCartUpdate();
-};
-
-function summaryCartUpdate() {
-    //Update Summary Information:
-    let shopInputQuantity = document.querySelectorAll('.itemList .item .column:nth-child(4) .input-quantity');
-    let shopPrice = document.querySelectorAll('.itemList .item .column:nth-child(5)');
-    let summaryPrice = document.querySelector('.summary .totalPrice .price:nth-child(1)');
-    let summaryNumber = document.querySelector('.summary .totalPrice .price:nth-child(2)');
-
-    let totalPrice = 0;
-    let amtofItems = 0;
-    for (let j = 0; j < shopInputQuantity.length; j++) {
-        totalPrice += new Number(shopPrice[j].innerHTML.substring(1));
-        amtofItems += Math.max(new Number(shopInputQuantity[j].value), 1);
+        input.value = normalizedQuantity;
+        priceCell.innerHTML = `$${(unitPrice * normalizedQuantity).toFixed(2)}`;
+        store.updateCartQuantity(row.dataset.key, normalizedQuantity);
+        updateSummary();
     }
 
-    summaryNumber.childNodes[1].nodeValue = " " + amtofItems;
+    document.addEventListener("DOMContentLoaded", () => {
+        const store = window.GroceryStore;
+        const itemList = document.querySelector(".itemList");
+        const checkout = document.querySelector(".checkout-button");
+        if (!store || !itemList) return;
 
-    totalPrice = (0.05 * totalPrice) + (0.0998 * totalPrice) + totalPrice;
-    summaryPrice.childNodes[1].nodeValue = " $" + totalPrice.toFixed(2);
-}
+        renderCart(store);
+
+        itemList.addEventListener("click", (event) => {
+            const row = event.target.closest(".item");
+            if (!row) return;
+
+            if (event.target.matches(".delete-image")) {
+                store.removeCartItem(row.dataset.key);
+                renderCart(store);
+                return;
+            }
+
+            if (event.target.matches(".plusMinus:first-child")) {
+                const input = row.querySelector(".input-quantity");
+                updateRowQuantity(store, row, Number(input.value) - 1);
+            }
+
+            if (event.target.matches(".plusMinus:last-child")) {
+                const input = row.querySelector(".input-quantity");
+                updateRowQuantity(store, row, Number(input.value) + 1);
+            }
+        });
+
+        itemList.addEventListener("input", (event) => {
+            if (!event.target.matches(".input-quantity")) return;
+            const row = event.target.closest(".item");
+            updateRowQuantity(store, row, event.target.value);
+        });
+
+        checkout.addEventListener("click", async () => {
+            const order = await store.createOrderFromCart();
+            if (!order) {
+                alert("Your cart is empty.");
+                return;
+            }
+
+            renderCart(store);
+            alert(`Order ${order.orderID} was created.`);
+        });
+    });
+})();

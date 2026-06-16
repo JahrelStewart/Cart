@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="stylesheet" href="../css/backend.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <title>Admin</title>
+</head>
+<body data-admin-page="product-form">
+
+    <div class="BEheader">
+        <div class="logo">
+            <a href="backEnd7.html">Grocery</a>
+        </div>
+        <a href="../index.html" class="frontEnd">Front End</a>
+    </div>
+    <div class="mainGrid">
+
+        <div class="sideBar">
+            <div class="NavCard">
+                <a href="backEnd7.html">PRODUCTS</a>
+                <a href="backEnd9.html">ACCOUNTS</a>
+                <a href="backend11.html">ORDERS</a>
+            </div>
+        </div>
+        <div class="BEmain">
+            <form class="form" data-admin-form="product">
+                <h1>Product Editor</h1>
+                <label for="productAisle">Aisle</label>
+                <select id="productAisle" name="productAisle" style="font-family: Amaranth; font-size: 15px;">
+                    <option value="fruits">Fruit Aisle</option>
+                    <option value="dairy">Dairy Aisle</option>
+                    <option value="pasta">Pasta Aisle</option>
+                    <option value="meats">Meat Aisle</option>
+                    <option value="seafood">Seafood Aisle</option>
+                    <option value="candy">Candy Aisle</option>
+                </select>
+                <label for="image" class="imagelbl">Image</label>
+                <input placeholder="Enter URL or images/path.jpg" name="productImage" type="text" id="image">
+                <label for="name" class="namelbl">Name</label>
+                <input placeholder="Enter product Name" name="productName" type="text" id="name">
+                <label for="weight" class="quantitylbl">Weight</label>
+                <input placeholder="1" name="productWeight" type="number" step=".01" id="weight">
+                <label for="price" class="quantitylbl">Price</label>
+                <input placeholder="1" name="productPrice" type="number" step=".01" id="price">
+                <input type="submit" name="productSubmit" value="Save">
+            </form>
+        </div>
+    </div>
+
+    <script src="../script/staticStore.js"></script>
+    <script src="../script/admin.js"></script>
+</body>
+</html>
