@@ -16,7 +16,7 @@
             <div class="item" data-key="${escapeHtml(item.key)}">
                 <div class="column">
                     <div class="delete-btn">
-                        <div class="delete-image" style="background-image: url(${store.assetUrl("images/other/cross.png")})"></div>
+                        <button class="delete-image" type="button" aria-label="Remove ${escapeHtml(item.name)}" style="background-image: url(${store.assetUrl("images/other/cross.png")})"></button>
                     </div>
                 </div>
                 <div class="column">
@@ -26,9 +26,9 @@
                     <a href="${escapeHtml(item.link)}">${escapeHtml(item.name)}</a>
                 </div>
                 <div class="column">
-                    <button type="button" class="plusMinus">-</button>
-                    <input class="input-quantity" type="number" min="1" value="${quantity}">
-                    <button type="button" class="plusMinus">+</button>
+                    <button type="button" class="plusMinus" aria-label="Decrease quantity">-</button>
+                    <input class="input-quantity" type="number" min="1" value="${quantity}" aria-label="Quantity for ${escapeHtml(item.name)}">
+                    <button type="button" class="plusMinus" aria-label="Increase quantity">+</button>
                 </div>
                 <div class="column" data-value="${price}">$${(price * quantity).toFixed(2)}</div>
             </div>

@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="./css/LoginPage.css">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/theme.css">
 
     <title>Login</title>
 </head>
@@ -22,7 +24,7 @@
                 </div>
                 <div class="cart_and_accont">
                     <a href="LoginPage.html" class="Account">
-                        <img src="./icons/account.png" height="18px" width="18px">
+                        <img src="./icons/account.png" height="18px" width="18px" alt="">
                         <span>Account</span>
                     </a>
                 </div>
@@ -63,17 +65,17 @@
 
                         <div class="row1">
                             <label for="logEmail">Email</label>
-                            <input type="text" name="logEmail" value="">
+                            <input type="email" id="logEmail" name="logEmail" value="" autocomplete="email">
                         </div>
 
                         <div class="row2">
                             <label for="logPassword">Password</label>
-                            <input type="password" name="logPassword" value="">
+                            <input type="password" id="logPassword" name="logPassword" value="" autocomplete="current-password">
                         </div>
 
                         <div class="row3">
                             <input class="LogIn" type="submit" name="login" value="Login">
-                            <button class="resetPassword">Forgot Password</button>
+                            <button class="resetPassword" type="button">Forgot Password</button>
                         </div>
 
                         <br>
@@ -96,7 +98,7 @@
 
                 <div class="section">
                     <div class="title">Grocery</div>
-                    <img src="./icons/shopping-bag.svg" height="158px" width="158px">
+                    <img src="./icons/shopping-bag.svg" height="158px" width="158px" alt="">
                 </div>
 
                 <div class="section">

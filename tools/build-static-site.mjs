@@ -120,12 +120,16 @@ function readProductDescriptions() {
 }
 
 function head({ title, cssPath }) {
+  const themePath = cssPath.startsWith("../") ? "../css/theme.css" : "./css/theme.css";
+  const iconPath = cssPath.startsWith("../") ? "../icons/favicon.svg" : "./icons/favicon.svg";
   return `
 <head>
-    <link rel="stylesheet" href="${cssPath}">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" href="${iconPath}" type="image/svg+xml">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="${cssPath}">
+    <link rel="stylesheet" href="${themePath}">
     <title>${escapeHtml(title)}</title>
 </head>`;
 }
@@ -139,11 +143,11 @@ function header(prefix) {
                 </div>
                 <div class="cart_and_accont">
                     <a href="${prefix}shoppingCart.html" class="cart">
-                        <img src="${prefix}icons/shopping-cart.svg" height="18px" width="18px">
+                        <img src="${prefix}icons/shopping-cart.svg" height="18px" width="18px" alt="">
                         <span>Cart</span>
                     </a>
                     <a href="${prefix}LoginPage.html" class="Account">
-                        <img src="${prefix}icons/account.png" height="18px" width="18px">
+                        <img src="${prefix}icons/account.png" height="18px" width="18px" alt="">
                         <span>Account</span>
                     </a>
                 </div>
@@ -179,7 +183,7 @@ function footer(prefix) {
             <div class="footer">
                 <div class="section">
                     <div class="title">Grocery</div>
-                    <img src="${prefix}icons/shopping-bag.svg" height="158px" width="158px">
+                    <img src="${prefix}icons/shopping-bag.svg" height="158px" width="158px" alt="">
                 </div>
                 <div class="section">
                     <div class="member-title">Group Members</div>
@@ -242,40 +246,63 @@ ${nav("./")}
 CHOOSE FROM!</pre>
                 </div>
                 <div class="middle-container">
-                    <div class="carousel">
-                        <ul class="list-container">
-                            <li class="list currentSlide first">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2017/07/food-1.jpg)"></div>
-                                <div class="texts">Fruits and Vegetables</div>
-                            </li>
-                            <li class="list second">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2017/07/fancy-dinner-with-seafood-pasta-and-crayfish.jpg)"></div>
-                                <div class="texts">SeaFood and Fish</div>
-                            </li>
-                            <li class="list third">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2017/07/orange-and-yellow-macarons-with-flowers.jpg)"></div>
-                                <div class="texts">Candy</div>
-                            </li>
-                            <li class="list fourth">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2019/04/mae-mu-pouring-milk.jpg)"></div>
-                                <div class="texts">Dairy</div>
-                            </li>
-                            <li class="list fifth">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2018/02/raw-beef-meat.jpg)"></div>
-                                <div class="texts">Meats</div>
-                            </li>
-                            <li class="list sixth">
-                                <div class="list-pic" style="background-image: url(https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg)"></div>
-                                <div class="texts">Pasta</div>
-                            </li>
+                    <div class="carousel" aria-label="Featured grocery aisles">
+                        <div class="carousel-frame">
+                            <ul class="list-container">
+                                <li class="list currentSlide">
+                                    <a class="slide-link" href="./Aisles/fruitsAisle.html">
+                                        <div class="list-pic"><img src="./images/fruitAisle/pomegranate.jpg" alt=""></div>
+                                        <div class="texts">Fruits and Vegetables</div>
+                                        <div class="slide-note">Crisp produce and colorful staples</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/seafoodAisle.html">
+                                        <div class="list-pic"><img src="./images/seafoodAisle/lobster.jpg" alt=""></div>
+                                        <div class="texts">Seafood and Fish</div>
+                                        <div class="slide-note">Cold-counter picks for dinner</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/candyAisle.html">
+                                        <div class="list-pic"><img src="./images/candyAisle/donut.jpg" alt=""></div>
+                                        <div class="texts">Candy</div>
+                                        <div class="slide-note">A little sweetness for the basket</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/dairyAisle.html">
+                                        <div class="list-pic"><img src="./images/dairyAisle/milk1.jpg" alt=""></div>
+                                        <div class="texts">Dairy</div>
+                                        <div class="slide-note">Creamy basics, chilled and ready</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/meatAisle.html">
+                                        <div class="list-pic"><img src="./images/meatAisle/sirloin_steak.jpg" alt=""></div>
+                                        <div class="texts">Meats</div>
+                                        <div class="slide-note">Cuts for weeknight cooking</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/pastaAisle.html">
+                                        <div class="list-pic"><img src="./images/pastaAisle/penne-rigate.png" alt=""></div>
+                                        <div class="texts">Pasta</div>
+                                        <div class="slide-note">Pantry comfort, sauce-ready</div>
+                                    </a>
+                                </li>
                         </ul>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="carousel-control carousel-prev" type="button" aria-label="Previous aisle">
+                                <span aria-hidden="true">&lsaquo;</span>
+                            </button>
+                            <div class="carousel-dots" aria-label="Choose an aisle"></div>
+                            <button class="carousel-control carousel-next" type="button" aria-label="Next aisle">
+                                <span aria-hidden="true">&rsaquo;</span>
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="middle-container-gradient"></div>
-                <div class="button-container">
-                    <div class="button"></div>
-                    <div class="button"></div>
-                    <div class="cursors" style="background-image: url(./icons/right-arrow.svg)"></div>
                 </div>
             </div>
         </div>
@@ -403,8 +430,11 @@ function adminProductsPage() {
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <link rel="stylesheet" href="../css/backend.css">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/backend.css">
+    <link rel="stylesheet" href="../css/theme.css">
     <title>Admin</title>
 </head>
 <body data-admin-page="products">
@@ -414,13 +444,13 @@ ${backendNav()}
         <div class="BEmain">
             <div class="addDeleteEditbutton" style="width: 80%">
                 <div class="inner-addDeleteEditbutton">
-                    <a href="backEnd8.html"><img src="../icons/backEnd/plus-square.svg"> Add</a>
+                    <a href="backEnd8.html"><img src="../icons/backEnd/plus-square.svg" alt=""> Add</a>
                 </div>
                 <div class="inner-addDeleteEditbutton">
-                    <a href="#" data-action="edit-product"><img src="../icons/backEnd/pencil-square.svg"> Edit</a>
+                    <a href="#" data-action="edit-product"><img src="../icons/backEnd/pencil-square.svg" alt=""> Edit</a>
                 </div>
                 <div class="inner-addDeleteEditbutton">
-                    <a href="#" data-action="delete-product"><img src="../icons/backEnd/x-square.svg"> Delete</a>
+                    <a href="#" data-action="delete-product"><img src="../icons/backEnd/x-square.svg" alt=""> Delete</a>
                 </div>
             </div>
             <table class="tableList">
@@ -445,9 +475,11 @@ function adminProductFormPage() {
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <link rel="stylesheet" href="../css/backend.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/backend.css">
+    <link rel="stylesheet" href="../css/theme.css">
     <title>Admin</title>
 </head>
 <body data-admin-page="product-form">
@@ -487,8 +519,11 @@ function adminUsersPage() {
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <link rel="stylesheet" href="../css/backend.css">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/backend.css">
+    <link rel="stylesheet" href="../css/theme.css">
     <title>Admin</title>
 </head>
 <body data-admin-page="users">
@@ -523,8 +558,11 @@ function adminUserFormPage() {
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <link rel="stylesheet" href="../css/backend.css">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/backend.css">
+    <link rel="stylesheet" href="../css/theme.css">
     <title>Admin</title>
 </head>
 <body data-admin-page="user-form">
@@ -534,7 +572,7 @@ ${backendNav()}
         <div class="BEmain">
             <h1 id="p10Heading">Profile Settings</h1>
             <div class="profile-picture">
-                <img src="../images/other/blank-profile.png" class="list-item-image" style="width:200px;">
+                <img src="../images/other/blank-profile.png" class="list-item-image" style="width:200px;" alt="">
                 <button class="profileBut p9but" type="button">Upload Image</button>
             </div>
             <div class="userForm">
@@ -567,7 +605,9 @@ function adminOrdersPage() {
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/backend.css">
+    <link rel="stylesheet" href="../css/theme.css">
     <title>Order List</title>
 </head>
 <body data-admin-page="orders">
@@ -577,13 +617,13 @@ ${backendNav()}
         <div class="BEmain">
             <div class="addDeleteEditbutton" style="width: 80%">
                 <div class="inner-addDeleteEditbutton">
-                    <a href="backend12.html"><img src="../icons/backEnd/plus-square.svg"> Add</a>
+                    <a href="backend12.html"><img src="../icons/backEnd/plus-square.svg" alt=""> Add</a>
                 </div>
                 <div class="inner-addDeleteEditbutton">
-                    <a href="#" data-action="edit-order"><img src="../icons/backEnd/pencil-square.svg"> Edit</a>
+                    <a href="#" data-action="edit-order"><img src="../icons/backEnd/pencil-square.svg" alt=""> Edit</a>
                 </div>
                 <div class="inner-addDeleteEditbutton">
-                    <a href="#" data-action="delete-order"><img src="../icons/backEnd/x-square.svg"> Delete</a>
+                    <a href="#" data-action="delete-order"><img src="../icons/backEnd/x-square.svg" alt=""> Delete</a>
                 </div>
             </div>
             <table class="tableOrderList">
@@ -612,7 +652,9 @@ function adminOrderFormPage() {
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/backend.css">
+    <link rel="stylesheet" href="../css/theme.css">
     <title>Order List</title>
 </head>
 <body data-admin-page="order-form">

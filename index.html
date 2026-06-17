@@ -2,10 +2,12 @@
 <html>
 
 <head>
-    <link rel="stylesheet" href="./css/index.css">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/theme.css">
     <title>Home</title>
 </head>
 <body>
@@ -18,11 +20,11 @@
                 </div>
                 <div class="cart_and_accont">
                     <a href="./shoppingCart.html" class="cart">
-                        <img src="./icons/shopping-cart.svg" height="18px" width="18px">
+                        <img src="./icons/shopping-cart.svg" height="18px" width="18px" alt="">
                         <span>Cart</span>
                     </a>
                     <a href="./LoginPage.html" class="Account">
-                        <img src="./icons/account.png" height="18px" width="18px">
+                        <img src="./icons/account.png" height="18px" width="18px" alt="">
                         <span>Account</span>
                     </a>
                 </div>
@@ -64,40 +66,63 @@
 CHOOSE FROM!</pre>
                 </div>
                 <div class="middle-container">
-                    <div class="carousel">
-                        <ul class="list-container">
-                            <li class="list currentSlide first">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2017/07/food-1.jpg)"></div>
-                                <div class="texts">Fruits and Vegetables</div>
-                            </li>
-                            <li class="list second">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2017/07/fancy-dinner-with-seafood-pasta-and-crayfish.jpg)"></div>
-                                <div class="texts">SeaFood and Fish</div>
-                            </li>
-                            <li class="list third">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2017/07/orange-and-yellow-macarons-with-flowers.jpg)"></div>
-                                <div class="texts">Candy</div>
-                            </li>
-                            <li class="list fourth">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2019/04/mae-mu-pouring-milk.jpg)"></div>
-                                <div class="texts">Dairy</div>
-                            </li>
-                            <li class="list fifth">
-                                <div class="list-pic" style="background-image: url(https://www.foodiesfeed.com/wp-content/uploads/2018/02/raw-beef-meat.jpg)"></div>
-                                <div class="texts">Meats</div>
-                            </li>
-                            <li class="list sixth">
-                                <div class="list-pic" style="background-image: url(https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg)"></div>
-                                <div class="texts">Pasta</div>
-                            </li>
+                    <div class="carousel" aria-label="Featured grocery aisles">
+                        <div class="carousel-frame">
+                            <ul class="list-container">
+                                <li class="list currentSlide">
+                                    <a class="slide-link" href="./Aisles/fruitsAisle.html">
+                                        <div class="list-pic"><img src="./images/fruitAisle/pomegranate.jpg" alt=""></div>
+                                        <div class="texts">Fruits and Vegetables</div>
+                                        <div class="slide-note">Crisp produce and colorful staples</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/seafoodAisle.html">
+                                        <div class="list-pic"><img src="./images/seafoodAisle/lobster.jpg" alt=""></div>
+                                        <div class="texts">Seafood and Fish</div>
+                                        <div class="slide-note">Cold-counter picks for dinner</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/candyAisle.html">
+                                        <div class="list-pic"><img src="./images/candyAisle/donut.jpg" alt=""></div>
+                                        <div class="texts">Candy</div>
+                                        <div class="slide-note">A little sweetness for the basket</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/dairyAisle.html">
+                                        <div class="list-pic"><img src="./images/dairyAisle/milk1.jpg" alt=""></div>
+                                        <div class="texts">Dairy</div>
+                                        <div class="slide-note">Creamy basics, chilled and ready</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/meatAisle.html">
+                                        <div class="list-pic"><img src="./images/meatAisle/sirloin_steak.jpg" alt=""></div>
+                                        <div class="texts">Meats</div>
+                                        <div class="slide-note">Cuts for weeknight cooking</div>
+                                    </a>
+                                </li>
+                                <li class="list">
+                                    <a class="slide-link" href="./Aisles/pastaAisle.html">
+                                        <div class="list-pic"><img src="./images/pastaAisle/penne-rigate.png" alt=""></div>
+                                        <div class="texts">Pasta</div>
+                                        <div class="slide-note">Pantry comfort, sauce-ready</div>
+                                    </a>
+                                </li>
                         </ul>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="carousel-control carousel-prev" type="button" aria-label="Previous aisle">
+                                <span aria-hidden="true">&lsaquo;</span>
+                            </button>
+                            <div class="carousel-dots" aria-label="Choose an aisle"></div>
+                            <button class="carousel-control carousel-next" type="button" aria-label="Next aisle">
+                                <span aria-hidden="true">&rsaquo;</span>
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="middle-container-gradient"></div>
-                <div class="button-container">
-                    <div class="button"></div>
-                    <div class="button"></div>
-                    <div class="cursors" style="background-image: url(./icons/right-arrow.svg)"></div>
                 </div>
             </div>
         </div>
@@ -106,7 +131,7 @@ CHOOSE FROM!</pre>
             <div class="footer">
                 <div class="section">
                     <div class="title">Grocery</div>
-                    <img src="./icons/shopping-bag.svg" height="158px" width="158px">
+                    <img src="./icons/shopping-bag.svg" height="158px" width="158px" alt="">
                 </div>
                 <div class="section">
                     <div class="member-title">Group Members</div>

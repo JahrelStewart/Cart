@@ -1,0 +1,13 @@
+{
+  "name": "grocery-ux-video-recorder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node record-flows.mjs",
+    "record:commerce": "node record-flows.mjs commerce"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}

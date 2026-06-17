@@ -17,6 +17,8 @@
         if (!anchor) return;
         anchor.style.pointerEvents = enabled ? "auto" : "none";
         anchor.style.opacity = enabled ? "1" : "0.45";
+        anchor.classList.toggle("is-disabled", !enabled);
+        anchor.setAttribute("aria-disabled", String(!enabled));
     }
 
     async function renderProducts(store) {
@@ -29,7 +31,7 @@
         table.innerHTML = products.map((product) => `
             <tr>
                 <td>${escapeHtml(product.id)}</td>
-                <td><img style="max-width: 75px" src="${store.assetUrl(product.image)}" /></td>
+                <td><img style="max-width: 75px" src="${store.assetUrl(product.image)}" alt="${escapeHtml(product.name)}" /></td>
                 <td>${escapeHtml(product.name)}</td>
                 <td>${escapeHtml(product.weight)}</td>
                 <td>$${escapeHtml(product.price)}</td>
@@ -105,7 +107,7 @@
         return `
             <li class="list-item">
                 <div>
-                    <img src="../images/other/blank-profile.png" class="list-item-image">
+                    <img src="../images/other/blank-profile.png" class="list-item-image" alt="">
                 </div>
                 <div class="list-item-content">
                     <div class="list-item-content-form">

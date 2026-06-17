@@ -25,15 +25,15 @@
                             <div class="descriptionRow" data-value="${escapeHtml(product.weight)}" data-measure="g"><span>WEIGHT</span> ${escapeHtml(product.weight)}g</div>
                             <div class="descriptionRow" data-value="${escapeHtml(product.price)}"><span>PRICE</span> $${escapeHtml(product.price)}</div>
                             <div class="descriptionRow">
-                                <button type="button" class="plusMinus">-</button>
-                                <input class="input-quantity" type="number" min="1" value="1">
-                                <button type="button" class="plusMinus">+</button>
+                                <button type="button" class="plusMinus" aria-label="Decrease quantity">-</button>
+                                <input class="input-quantity" type="number" min="1" value="1" aria-label="Quantity">
+                                <button type="button" class="plusMinus" aria-label="Increase quantity">+</button>
                             </div>
                             <button class="descriptionRow" type="button">Add to Cart</button>
-                            <button class="descriptionRow" type="button" id="moreDescription">More Description...</button>
+                            <button class="descriptionRow" type="button" id="moreDescription">Product details</button>
                         </div>
                         <div class="smallCarousel">
-                            <div class="goBack" style="background-image: url(${store.assetUrl("icons/right-arrow.svg")})"></div>
+                            <button class="goBack" type="button" aria-label="Back to product controls" style="background-image: url(${store.assetUrl("icons/right-arrow.svg")})"></button>
                             <div class="detail">${escapeHtml(description || "An excellent source of nutrition packed with flavour!")}</div>
                         </div>
                     </div>
